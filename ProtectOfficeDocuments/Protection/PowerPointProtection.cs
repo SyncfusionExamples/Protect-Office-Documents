@@ -10,4 +10,11 @@ public class PowerPointProtection : IDocumentProtection
         presentation.Encrypt(password);
         presentation.Save(outputPath);
     }
+
+    public void Unprotect(string inputPath, string outputPath, string password)
+    {
+        using IPresentation presentation = Presentation.Open(inputPath, password);
+        presentation.RemoveEncryption();
+        presentation.Save(outputPath);
+    }
 }

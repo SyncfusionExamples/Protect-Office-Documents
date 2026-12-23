@@ -14,4 +14,12 @@ public class PdfProtection : IDocumentProtection
         security.UserPassword = password;
         document.Save(outputPath);
     }
+
+    public void Unprotect(string inputPath, string outputPath, string password)
+    {
+        using PdfLoadedDocument document = new(inputPath, password);
+        document.Security.OwnerPassword = string.Empty;
+        document.Security.UserPassword = string.Empty;
+        document.Save(outputPath);
+    }
 }

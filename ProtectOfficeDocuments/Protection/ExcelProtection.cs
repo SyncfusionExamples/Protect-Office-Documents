@@ -11,8 +11,14 @@ public class ExcelProtection : IDocumentProtection
         bool isXls = Path.GetExtension(inputPath).Equals(".xls", StringComparison.OrdinalIgnoreCase);
         application.DefaultVersion = isXls ? ExcelVersion.Excel97to2003 : ExcelVersion.Xlsx;
         IWorkbook workbook = application.Workbooks.Open(inputPath);
-        workbook.PasswordToOpen = password;
-        workbook.SaveAs(outputPath);
-        workbook.Close();
+        try
+        {
+            workbook.PasswordToOpen = password;
+            workbook.SaveAs(outputPath);
+        }
+        finally
+        {
+            workbook.Close();
+        }
     }
 }

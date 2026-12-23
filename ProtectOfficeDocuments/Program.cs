@@ -28,12 +28,8 @@ try
         SyncfusionLicenseProvider.RegisterLicense(key);
 
     IDocumentProtection protection = DocumentProtectionFactory.Create(inputPath);
-    bool isZip = Path.GetExtension(inputPath).Equals(".zip", StringComparison.OrdinalIgnoreCase);
-    bool isImage = protection is ImageProtection && !isZip;
-    if (decrypt && isImage)
+    if (decrypt && protection is ImageProtection)
         throw new ArgumentException("To decrypt an image, pass the protected .zip file.");
-    if (!decrypt && isZip)
-        throw new ArgumentException("A .zip file can only be used with --decrypt.");
 
     string extension = protection.GetOutputExtension(inputPath, password, decrypt);
     if (outputPath is null)
@@ -45,7 +41,8 @@ try
 
     if (string.Equals(inputPath, outputPath, StringComparison.OrdinalIgnoreCase))
         throw new ArgumentException("Output path must differ from the input path.");
-    if (!string.Equals(extension, Path.GetExtension(outputPath), StringComparison.OrdinalIgnoreCase))
+    // An empty extension means the output is a folder, which may have any name.
+    if (extension.Length > 0 && !string.Equals(extension, Path.GetExtension(outputPath), StringComparison.OrdinalIgnoreCase))
         throw new ArgumentException($"Output file must have the extension '{extension}'.");
 
     Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);

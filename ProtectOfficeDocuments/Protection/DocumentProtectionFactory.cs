@@ -13,7 +13,7 @@ public static class DocumentProtectionFactory
             ".xls" or ".xlsx" or ".xlsm" => new ExcelProtection(),
             ".pptx" => new PowerPointProtection(),
             ".pdf" => new PdfProtection(),
-            ".zip" => new ImageProtection(),
+            ".zip" => new ZipProtection(),
             var ext when ImageProtection.ImageExtensions.Contains(ext) => new ImageProtection(),
             var ext => throw new NotSupportedException(
                 $"Unsupported file type '{ext}'. Supported: {string.Join(", ", SupportedExtensions)}")
